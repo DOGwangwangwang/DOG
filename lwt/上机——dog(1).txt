@@ -1,0 +1,63 @@
+跑sdk里面的example历程：
+第一步：
+确保电脑中配置sdk环境，win+R打开powershell，若使用网线连接，地址为10.21.20.1 ；无线热点地址为10.21.40.1；
+可以先ping 'ip地址'试试是否连接
+使用热点连接的时候需要在该网络属性中把网路配置改为“专用”
+接着调用mothi joint_level_control_example
+
+cd D:\SDK\bpx_sdk_open-master
+D:\Python\python.exe -u example\motion_level_control_server_example.py
+
+看到有返回的数值就可以，会持续返回滚动，注意挂后台不要关掉
+第二步：
+再打开新的powershell，可以跑一下例程
+
+cd D:\SDK\bpx_sdk_open-master
+D:\Python\python.exe -u example\motion_level_control_example.py
+
+cd D:\SDK\bpx_sdk_open-master
+D:\Python\python.exe -u example\joint_level_control_example.py
+
+cd D:\SDK\bpx_sdk_open-master
+D:\Python\python.exe -u example\pose_tracking_example.py
+
+cd D:\SDK\bpx_sdk_open-master
+D:\Python\python.exe -u example\motion_level_control_server_example.py
+
+cd D:\SDK\bpx_sdk_open-master
+D:\Python\python.exe example\motion_level_control_client_example.py velocity  -0.2 0 0
+
+cd D:\SDK\bpx_sdk_open-master
+D:\Python\python.exe example\motion_level_control_client_example.py velocity 0 -0.2 0
+
+cd D:\SDK\bpx_sdk_open-master
+D:\Python\python.exe example\motion_level_control_client_example.py sit
+
+cd D:\SDK\bpx_sdk_open-master
+D:\Python\python.exe example\motion_level_control_client_example.py velocity-control on
+
+
+cd D:\SDK\bpx_sdk_open-master
+D:\Python\python.exe example\motion_level_control_client_example.py jump front
+
+cd D:\SDK\bpx_sdk_open-master
+D:\Python\python.exe example\motion_level_control_client_example.py stop
+
+D:\Python\python.exe D:\workbuddy\2026-12-13-11-04-59\bpx_mujoco\walk_2mzj.py
+
+跑自己写的程序：
+（在powershall里面会显示自己写的程序里面的东西，不同程序返回的东西不一样，知道即可）
+以下程序是机器狗正着走或者倒着走两米就停下（正负需要自己更改，正着为正，负着为负，需要在程序里面更改最终判断值和循环里面的判断值，也可以让他走不止两米，可以自由更改，但是调用的时候记住程序存放的位置。
+
+cd /d D:\workbuddy\2026-12-13-11-04-59\bpx_mujoco
+D:\Python\python.exe sim_bridge.py
+cd D:\workbuddy\2026-12-13-11-04-59\bpx_mujoco
+& "D:\Python\python.exe" .\walk_2m_zj.py
+ 
+
+
+
+
+
+
+
