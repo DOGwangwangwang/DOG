@@ -64,9 +64,13 @@ void app_main(void)
 
 编译和烧录指令：
 编译之前先进入文件，配置环境，执行烧录
-比如：
+idf.py create-project uart_servo
+cd uart_servo
+//创建工程，需要将编辑好的c语言文件放入main文件夹中
+idf.py set-target esp32s3  //选择目标芯片
 idf.py build
 idf.py -p COM14 flash
+idf.py -p COM14 monitor//串口监视器
 三、调试
 1、先验证STM32驱动舵机是否正常
 在DIF环境中打开日志进行监控
